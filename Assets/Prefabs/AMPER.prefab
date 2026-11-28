@@ -227,7 +227,7 @@ MonoBehaviour:
   - {fileID: 8300000, guid: e4116ea3f75284640949f1b75ef46395, type: 3}
   - {fileID: 8300000, guid: 18e0af4bb069e3748b9b1fa4ef4482cb, type: 3}
   - {fileID: 8300000, guid: 1d3a296b043b238418d6e18f37c19306, type: 3}
-  intervaloPasos: 0.3
+  intervaloPasos: 0.25
   animator: {fileID: 9057517486097906973}
 --- !u!114 &1391670558444587336
 MonoBehaviour:
