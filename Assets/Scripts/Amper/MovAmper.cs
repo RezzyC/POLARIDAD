@@ -9,6 +9,7 @@ public class MovAmper : MonoBehaviour
 
     private Rigidbody2D rb;
     private Collider2D col;
+    private SpriteRenderer sr;
     private float moveInput;
     private bool isGrounded;
 
@@ -17,51 +18,46 @@ public class MovAmper : MonoBehaviour
     public float intervaloPasos = 0.4f;
     private float temporizadorPasos;
 
-
     public Animator animator;
 
     void Start()
     {
         rb = GetComponent<Rigidbody2D>();
         col = GetComponent<Collider2D>();
+        sr = GetComponent<SpriteRenderer>();
+        if (animator == null) animator = GetComponent<Animator>();
+        if (audioSource == null) audioSource = GetComponent<AudioSource>();
     }
 
     void Update()
     {
-        Vector2 origenRayo = new Vector2(col.bounds.center.x, col.bounds.min.y - 0.02f);
-        RaycastHit2D hit = Physics2D.Raycast(origenRayo, Vector2.down, distanciaSuelo, capaSuelo);
-
-        if (hit.collider != null)
+        if (col != null)
         {
-            isGrounded = true;
-        }
-        else
-        {
-            isGrounded = false;
+            Vector2 origenRayo = new Vector2(col.bounds.center.x, col.bounds.min.y - 0.02f);
+            RaycastHit2D hit = Physics2D.Raycast(origenRayo, Vector2.down, distanciaSuelo, capaSuelo);
+            isGrounded = hit.collider != null;
         }
 
         moveInput = Input.GetAxisRaw("Horizontal");
-        animator.SetFloat("movement", Mathf.Abs(moveInput)); //animacion correr
 
-        if (moveInput != 0)
-        {
-            GetComponent<SpriteRenderer>().flipX = moveInput > 0;
-        }
+        if (animator != null)
+            animator.SetFloat("movement", Mathf.Abs(moveInput));
 
-        if (Input.GetKeyDown(KeyCode.W) && isGrounded)
+        if (moveInput != 0 && sr != null)
+            sr.flipX = moveInput > 0;
+
+        if (Input.GetKeyDown(KeyCode.W) && isGrounded && rb != null)
         {
             rb.linearVelocity = new Vector2(rb.linearVelocity.x, jumpForce);
             isGrounded = false;
-
-
         }
 
-        animator.SetBool("isGrounded", isGrounded);
+        if (animator != null)
+            animator.SetBool("isGrounded", isGrounded);
 
         if (isGrounded && moveInput != 0)
         {
             temporizadorPasos += Time.deltaTime;
-
             if (temporizadorPasos >= intervaloPasos)
             {
                 PlayRandomFootstep();
@@ -76,16 +72,13 @@ public class MovAmper : MonoBehaviour
 
     void FixedUpdate()
     {
-        rb.linearVelocity = new Vector2(moveInput * moveSpeed, rb.linearVelocity.y);
+        if (rb != null)
+            rb.linearVelocity = new Vector2(moveInput * moveSpeed, rb.linearVelocity.y);
     }
 
     void PlayRandomFootstep()
     {
-        if (sonidosPasos.Length == 0)
-        {
-            return;
-        }
-
+        if (sonidosPasos == null || sonidosPasos.Length == 0 || audioSource == null) return;
         int randomIndex = Random.Range(0, sonidosPasos.Length);
         audioSource.PlayOneShot(sonidosPasos[randomIndex]);
     }

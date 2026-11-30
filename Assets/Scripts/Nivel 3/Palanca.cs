@@ -3,14 +3,12 @@ using UnityEngine;
 public class Palanca : MonoBehaviour
 {
     public bool activada = false;
-    public Color colorActivada = Color.cyan;
+    public string estadoAnimacion = "Palanca_Activar";
 
-    private SpriteRenderer sr;
     private Animator anim;
 
     void Start()
     {
-        sr = GetComponent<SpriteRenderer>();
         anim = GetComponent<Animator>();
     }
 
@@ -20,14 +18,9 @@ public class Palanca : MonoBehaviour
         {
             activada = true;
 
-            if (sr != null)
-            {
-                sr.color = colorActivada;
-            }
-
             if (anim != null)
             {
-                anim.SetBool("Activada", true);
+                anim.Play(estadoAnimacion);
             }
         }
     }
