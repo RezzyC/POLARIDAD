@@ -48,6 +48,9 @@ TagManager:
   - name: Objetos
     uniqueID: 4255207871
     locked: 0
+  - name: Robot
+    uniqueID: 3144947443
+    locked: 0
   - name: Jugador
     uniqueID: 188122133
     locked: 0
