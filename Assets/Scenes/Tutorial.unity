@@ -875,7 +875,7 @@ Transform:
   m_GameObject: {fileID: 519420028}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -7.6570625, y: -2.62705, z: -10}
+  m_LocalPosition: {x: -6.6825743, y: -2.62724, z: -10}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -1403,7 +1403,6 @@ GameObject:
   - component: {fileID: 636335113}
   - component: {fileID: 636335112}
   - component: {fileID: 636335114}
-  - component: {fileID: 636335115}
   - component: {fileID: 636335117}
   - component: {fileID: 636335118}
   m_Layer: 0
@@ -1533,25 +1532,6 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 0.27888232, y: 0.10943985}
   m_EdgeRadius: 0
---- !u!114 &636335115
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 636335111}
-  m_Enabled: 0
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 17e1d3c7a42b48948a7c976ceaa42e16, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::botonPresionado
-  Presionado: 0
-  cajasPermitidas:
-  - {fileID: 636335111}
-  nombreAnimActivar: Boton_Activar
-  nombreEstadoReposo: New State
-  nombreAnimCajaActivar: Caja_Activar
-  nombreEstadoCajaReposo: New State
 --- !u!95 &636335117
 Animator:
   serializedVersion: 7
@@ -1954,7 +1934,7 @@ MonoBehaviour:
     pausaAlTerminar: 2
     sonido: {fileID: 0}
     retratoMonitor: {fileID: 0}
-  - texto: "No suele activarse la consola tan r\xE1pido cuando entra alguien."
+  - texto: "No suelen activarse  r\xE1pido..."
     pausaAlTerminar: 0
     sonido: {fileID: 0}
     retratoMonitor: {fileID: 0}
